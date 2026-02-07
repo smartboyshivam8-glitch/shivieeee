@@ -1,0 +1,99 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will you be my Girlfriend?</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: pink;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+    }
+    h1 {
+      margin-top: 40px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+    }
+    #yes {
+      background: red;
+      color: white;
+      left: 40%;
+      top: 50%;
+      z-index: 10;
+    }
+    #no {
+      background: white;
+      left: 55%;
+      top: 50%;
+      transition: 0.05s;
+      z-index: 10;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Will you be my Girlfriend? 💖</h1>
+
+<button id="yes" onclick="yesClicked()">YES 😍</button>
+<button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 😜</button>
+
+<audio id="music">
+  <source src="https://www.soundjay.com/human/sounds/applause-8.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function moveNo() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+    let noBtn = document.getElementById("no");
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function yesClicked() {
+    document.getElementById("music").play();
+    createConfetti();
+    document.querySelector("h1").innerHTML = "I knew it! 😍❤️";
+  }
+
+  function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor =
+        "hsl(" + Math.random() * 360 + ",100%,50%)";
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.remove();
+      }, 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
